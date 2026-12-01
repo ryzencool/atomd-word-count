@@ -1,0 +1,10 @@
+{
+  "name": "Word Count",
+  "id": "dev.atomd.plugin.word-count",
+  "version": "1.0.0",
+  "build": 1,
+  "entry": "App.tsx",
+  "capabilities": {
+    "host": ["atomd.note.read", "atomd.ui.*"]
+  }
+}

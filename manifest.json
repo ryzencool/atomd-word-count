@@ -1,0 +1,15 @@
+{
+  "id": "word-count",
+  "name": "Word Count",
+  "version": "1.0.0",
+  "minAtomdVersion": "1.0.0",
+  "description": "Shows the words, characters and reading time of the open note.",
+  "author": "Your Name",
+  "authorUrl": "https://github.com/your-name",
+  "repo": "your-name/atomd-word-count",
+  "api": 1,
+  "contributes": {
+    "sidebar": { "title": "Word count", "icon": "list" },
+    "commands": [{ "id": "word-count.refresh", "title": "Count words in this note" }]
+  }
+}
