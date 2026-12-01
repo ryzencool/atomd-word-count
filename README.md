@@ -1,29 +1,20 @@
-# atomd sample plugin: Word Count
+# Word Count
 
-A minimal [atomd](https://dinox.info/guides/atomd-plugins) plugin. It shows
-the words, characters and reading time of the open note in the right sidebar.
+Shows the words, characters and estimated reading time of the open note in atomd. Requires atomd 1.1.0 or later.
 
-Use it as the starting point for your own plugin:
+Install through Settings → Plugins → Browse community plugins, then enable Word Count and open the sidebar with ⌘J. Counts refresh when you switch notes, press Refresh, or run “Count words in this note”. CJK characters count individually, Latin words use letter and digit groups. Code fences and common Markdown syntax are excluded.
 
-1. Copy this folder into a new GitHub repository.
-2. Pick an id (`a-z`, `0-9`, `-`) and set it in `manifest.json` (`id`) and
-   `nsh.json` (`id`: `dev.atomd.plugin.<id>`). Change `name`, `author`,
-   `description` and `repo`.
-3. Develop: `nsh check .`, then build into atomd's plugin folder and turn on
-   **Settings → Plugins → Developer mode**:
+## Permissions and privacy
 
-   ```sh
-   DEST="$HOME/Library/Application Support/atomd/plugins/word-count"
-   nsh build . -o "$DEST" && cp manifest.json "$DEST/"
-   ```
+- `atomd.note.read` reads the current note, including unsaved input, for counting.
+- `atomd.ui.*` renders the sidebar and shows the count notification.
 
-4. Publish: follow
-   [Publish your plugin](https://dinox.info/guides/atomd-plugins/publish).
-   `.github/workflows/release.yml` signs and releases every tag.
+All processing stays local. The plugin has no network, filesystem or process permissions and sends no data anywhere. It never modifies notes.
 
-| File | What |
-| --- | --- |
-| `manifest.json` | What atomd knows without running the plugin: id, version, sidebar, commands |
-| `nsh.json` | NSH app: id, version, build number, capabilities |
-| `App.tsx` | The plugin |
-| `atomd.ts` | Typed helpers for atomd's host API (copy it as is) |
+## Development and release
+
+Use NSH 0.7.1. Run `nsh check .` and `nsh build . -o /path/to/vault/.atomd/plugins/word-count`, then copy `manifest.json` into that folder and enable Developer mode.
+
+The tag `1.0.0` releases the signed `plugin.nshpkg` and `manifest.json` through GitHub Actions. See the [official publishing guide](https://dinox.info/guides/atomd-plugins/publish).
+
+MIT licensed. Based on [atomd-sample-plugin](https://github.com/ryzencool/atomd-sample-plugin).
